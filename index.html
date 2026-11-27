@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Insurance Claim Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Health Insurance Claim Tracker</h1>
+    <nav>
+      <button class="tab-btn active" onclick="showTab('dashboard', this)">Dashboard</button>
+      <button class="tab-btn" onclick="showTab('claims', this)">Claims</button>
+      <button class="tab-btn" onclick="showTab('policies', this)">Policies</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    
+    <section id="dashboard" class="tab active">
+      <h2>Summary Dashboard</h2>
+      <div class="stats-grid">
+        <div class="card">Total Claims: <strong id="stat-total">0</strong></div>
+        <div class="card">Pending: <strong id="stat-pending">0</strong></div>
+        <div class="card">Approved/Settled: <strong id="stat-approved">0</strong></div>
+        <div class="card">Total Amount: <strong id="stat-amount">₹0</strong></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Upcoming Reminders</h3>
+          <div id="dash-reminders"></div>
+        </div>
+        <div class="card">
+          <h3>Recent Claims</h3>
+          <div id="dash-recent"></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="claims" class="tab">
+      <h2>Create New Claim</h2>
+      <form class="card form-grid" onsubmit="addClaim(event)">
+        <select id="c-policy" required></select>
+        <input type="text" id="c-title" placeholder="Hospital / Claim Title *" required>
+        <input type="number" id="c-amount" placeholder="Claim Amount (₹) *" min="1" required>
+        <select id="c-status">
+          <option>Draft</option>
+          <option selected>Submitted</option>
+          <option>Under Review</option>
+          <option>Approved</option>
+          <option>Settled</option>
+          <option>Rejected</option>
+        </select>
+        <label>Incident Date: <input type="date" id="c-incident" required></label>
+        <label>Submission Date: <input type="date" id="c-submit"></label>
+        <label>Reminder Date: <input type="date" id="c-rem-date"></label>
+        <input type="text" id="c-rem-note" placeholder="Reminder Note (e.g. Call TPA)">
+        <input type="text" id="c-notes" placeholder="Personal Notes" class="full-width">
+
+        <div class="full-width">
+          <strong>Documents Ready:</strong>
+          <label><input type="checkbox" class="doc-check" value="Hospital Bills" checked> Hospital Bills</label>
+          <label><input type="checkbox" class="doc-check" value="Discharge Summary" checked> Discharge Summary</label>
+          <label><input type="checkbox" class="doc-check" value="Prescription"> Prescription</label>
+          <label><input type="checkbox" class="doc-check" value="ID & Claim Form"> ID &amp; Claim Form</label>
+        </div>
+
+        <button type="submit" class="btn full-width">+ Add Claim</button>
+      </form>
+
+      
+      <div class="card filter-row">
+        <input type="text" id="search-box" placeholder="Search title or notes..." oninput="renderClaims()">
+        <select id="filter-status" onchange="renderClaims()">
+          <option value="All">All Statuses</option>
+          <option>Draft</option>
+          <option>Submitted</option>
+          <option>Under Review</option>
+          <option>Approved</option>
+          <option>Settled</option>
+          <option>Rejected</option>
+        </select>
+        <select id="filter-policy" onchange="renderClaims()">
+          <option value="All">All Policies</option>
+        </select>
+      </div>
+
+      <div id="claims-list"></div>
+    </section>
+
+    
+    <section id="policies" class="tab">
+      <h2>Policy Records</h2>
+      <form class="card form-grid" onsubmit="addPolicy(event)">
+        <input type="text" id="p-name" placeholder="Insurer / Policy Name *" required>
+        <input type="text" id="p-number" placeholder="Policy Number *" required>
+        <input type="number" id="p-coverage" placeholder="Coverage Amount (₹) *" min="1" required>
+        <label>Expiry Date: <input type="date" id="p-expiry" required></label>
+        <button type="submit" class="btn full-width">+ Save Policy</button>
+      </form>
+
+      <div id="policies-list" class="two-col"></div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
